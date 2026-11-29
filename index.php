@@ -30,8 +30,8 @@ $page_title = "Voltora - Smart Energy Management";
         </nav>
 
         <div class="header-buttons">
-            <a href="#login">Login</a>
-            <a href="#dashboard">Get Started</a>
+            <a href="backend/login.php">Login</a>
+            <a href="backend/register.php">Register</a>
         </div>
 
     </header>
@@ -49,8 +49,7 @@ $page_title = "Voltora - Smart Energy Management";
             </h1>
 
             <p>
-                Manage electricity usage, calculate bills
-                and monitor your energy consumption
+                Manage electricity usage and calculate bills
                 with one smart platform.
             </p>
 
@@ -85,69 +84,43 @@ $page_title = "Voltora - Smart Energy Management";
         <h2>Our Smart Features</h2>
 
         <p>
-            Everything you need to manage electricity
-            in one place.
+            Simple tools to manage electricity services.
         </p>
-
 
         <div class="features-container">
 
             <div class="feature-card">
                 <h3>⚡ Bill Calculator</h3>
                 <p>
-                    Calculate electricity bills
-                    automatically.
+                    Calculate electricity bills automatically.
                 </p>
             </div>
-
 
             <div class="feature-card">
-                <h3>👥 Customer Management</h3>
+                <h3>👥 Customer Registration</h3>
                 <p>
-                    Add, update, search and manage
-                    customer information.
+                    Register and save customer information.
                 </p>
             </div>
-
-
-            <div class="feature-card">
-                <h3>📊 Usage Analytics</h3>
-                <p>
-                    Monitor monthly electricity
-                    consumption.
-                </p>
-            </div>
-
-
-            <div class="feature-card">
-                <h3>✉ Email Notification</h3>
-                <p>
-                    Send electricity bill notifications
-                    through email.
-                </p>
-            </div>
-
 
             <div class="feature-card">
                 <h3>📋 Bill History</h3>
                 <p>
-                    View previous electricity bills
-                    and payment records.
+                    View previous electricity bills.
                 </p>
             </div>
 
-
             <div class="feature-card">
-                <h3>📄 Bill Download</h3>
+                <h3>✉ Email Notification</h3>
                 <p>
-                    Print and download electricity
-                    bill reports.
+                    View demo electricity bill notifications.
                 </p>
             </div>
 
         </div>
 
     </section>
+
 
     <section id="about">
 
@@ -157,63 +130,44 @@ $page_title = "Voltora - Smart Energy Management";
             Voltora is a smart electricity billing
             and energy management system.
 
-            It helps users calculate electricity bills,
-            manage customers and monitor energy usage
-            easily.
+            It helps users register customers,
+            calculate electricity bills and
+            view bill information easily.
         </p>
 
     </section>
 
 
-   <section id="dashboard">
-    <h2>Voltora Dashboard</h2>
-    <p>Manage all your electricity services from one place.</p>
+    <section id="dashboard">
 
-    <div class="features-container">
+        <h2>Voltora Dashboard</h2>
 
-        <div class="feature-card">
-            <h3>Customer Registration</h3>
-            <p>Add a new customer.</p>
-            <a href="backend/customer.php">Open</a>
+        <p>Manage your electricity services from one place.</p>
+
+        <div class="features-container">
+
+            <div class="feature-card">
+                <h3>Customer Registration</h3>
+                <p>Add a new customer.</p>
+                <a href="backend/customer.php">Open</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Bill Calculator</h3>
+                <p>Calculate electricity bills.</p>
+                <a href="backend/bill.php">Open</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>Bill History</h3>
+                <p>View previous bills and notifications.</p>
+                <a href="backend/history.php">Open</a>
+            </div>
+
         </div>
 
-        <div class="feature-card">
-            <h3>Customer List</h3>
-            <p>View all customers.</p>
-            <a href="backend/customer_list.php">Open</a>
-        </div>
+    </section>
 
-        <div class="feature-card">
-            <h3>Bill Calculator</h3>
-            <p>Calculate electricity bills.</p>
-            <a href="backend/bill.php">Open</a>
-        </div>
-
-        <div class="feature-card">
-            <h3>Bill History</h3>
-            <p>View previous bills.</p>
-            <a href="backend/history.php">Open</a>
-        </div>
-
-        <div class="feature-card">
-            <h3>Payment Management</h3>
-            <p>Save customer payments.</p>
-            <a href="backend/payment.php">Open</a>
-        </div>
-
-        <div class="feature-card">
-            <h3>Payment History</h3>
-            <p>View payment records.</p>
-            <a href="backend/payment_history.php">Open</a>
-        </div>
-        <div class="feature-card">
-            <h3>Usage Analytics</h3>
-            <p>View total customers, bills, units and revenue.</p>
-            <a href="backend/analytics.php">Open</a>
-       </div>
-
-    </div>
-</section>
 
     <section id="contact">
 

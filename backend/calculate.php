@@ -1,15 +1,30 @@
 <?php
 
-include "db.php";
+session_start();
 
 header("Content-Type: application/json");
 
+if (!isset($_SESSION["user_id"])) {
+
+    echo json_encode([
+        "status" => "error",
+        "message" => "Please login first!"
+    ]);
+
+    exit();
+}
+
+include "db.php";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $customer_id = $_POST["customer_id"];
-    $units = $_POST["units"];
+    $customer_id = $_POST["customer_id"] ?? 0;
+    $units = $_POST["units"] ?? 0;
 
-    if ($customer_id <= 0 || $units <= 0) {
+    if (!is_numeric($customer_id) ||
+        !is_numeric($units) ||
+        $customer_id <= 0 ||
+        $units <= 0) {
 
         echo json_encode([
             "status" => "error",
@@ -18,6 +33,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         exit();
     }
+
+    $customer_id = (int)$customer_id;
 
     $rate = 8;
     $total_amount = $units * $rate;
@@ -28,6 +45,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             VALUES (?, ?, ?, ?, ?)";
 
     $stmt = mysqli_prepare($conn, $sql);
+
+    if (!$stmt) {
+
+        echo json_encode([
+            "status" => "error",
+            "message" => "Bill calculation failed!"
+        ]);
+
+        exit();
+    }
 
     mysqli_stmt_bind_param(
         $stmt,

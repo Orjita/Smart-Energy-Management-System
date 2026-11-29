@@ -1,5 +1,12 @@
 <?php
 
+session_start();
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit();
+}
+
 include "db.php";
 
 $sql = "SELECT * FROM customers ORDER BY id DESC";
@@ -9,49 +16,85 @@ $result = mysqli_query($conn, $sql);
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Voltora - Bill Calculator</title>
+
+    <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
-<h1>Voltora - Electricity Bill Calculator</h1>
+<header>
 
-<form id="billForm">
+    <div class="logo">⚡ VOLTORA</div>
 
-    <label>Select Customer</label><br>
+    <nav>
+        <a href="../index.php">Home</a>
+        <a href="dashboard.php">Dashboard</a>
+        <a href="history.php">Bill History</a>
+        <a href="logout.php">Logout</a>
+    </nav>
 
-    <select name="customer_id" required>
-        <option value="">Select Customer</option>
+</header>
 
-        <?php
-        while ($row = mysqli_fetch_assoc($result)) {
-        ?>
+<section class="customer-form">
 
-        <option value="<?php echo $row['id']; ?>">
-            <?php echo htmlspecialchars($row['customer_name']); ?>
-        </option>
+    <h1>Electricity Bill Calculator</h1>
 
-        <?php
-        }
-        ?>
+    <p>Calculate your electricity bill easily.</p>
 
-    </select>
+    <form id="billForm">
 
-    <br><br>
+        <label>Select Customer</label>
 
-    <label>Electricity Units</label><br>
+        <select name="customer_id" required>
 
-    <input type="number" name="units" placeholder="Enter units" min="0.01" step="0.01" required>
+            <option value="">Select Customer</option>
 
-    <br><br>
+            <?php
+            while ($row = mysqli_fetch_assoc($result)) {
+            ?>
 
-    <button type="submit">Calculate Bill</button>
+                <option value="<?php echo $row['id']; ?>">
+                    <?php echo htmlspecialchars($row['customer_name']); ?>
+                </option>
 
-</form>
+            <?php
+            }
+            ?>
 
-<div id="output"></div>
+        </select>
+
+        <br><br>
+
+        <label>Electricity Units</label>
+
+        <input type="number"
+               name="units"
+               placeholder="Enter electricity units"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <br><br>
+
+        <button type="submit">Calculate Bill</button>
+
+    </form>
+
+    <div id="output"></div>
+
+    <br>
+
+    <a href="dashboard.php">Back to Dashboard</a>
+
+</section>
 
 <script>
 
@@ -62,8 +105,10 @@ document.getElementById("billForm").addEventListener("submit", function(event) {
     var formData = new FormData(this);
 
     fetch("calculate.php", {
+
         method: "POST",
         body: formData
+
     })
 
     .then(response => response.json())
@@ -73,6 +118,7 @@ document.getElementById("billForm").addEventListener("submit", function(event) {
         if (data.status == "success") {
 
             document.getElementById("output").innerHTML =
+
                 "<h3>" + data.message + "</h3>" +
                 "<p>Units: " + data.units + "</p>" +
                 "<p>Rate: ৳" + data.rate + "</p>" +
@@ -99,10 +145,6 @@ document.getElementById("billForm").addEventListener("submit", function(event) {
 });
 
 </script>
-
-<br>
-
-<a href="../index.php">Back to Home</a>
 
 </body>
 </html>
