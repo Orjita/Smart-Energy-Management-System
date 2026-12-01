@@ -1,4 +1,6 @@
 <?php
+session_start();
+
 $page_title = "Voltora - Smart Energy Management";
 ?>
 
@@ -30,9 +32,24 @@ $page_title = "Voltora - Smart Energy Management";
         </nav>
 
         <div class="header-buttons">
+
             <a href="admin/login.php">Admin Login</a>
-            <a href="backend/login.php">Login</a>
-            <a href="backend/register.php">Register</a>
+
+            <?php if (isset($_SESSION['user_name'])) { ?>
+
+                <span>
+                    Hello, <?php echo htmlspecialchars($_SESSION['user_name']); ?>!
+                </span>
+
+                <a href="backend/logout.php">Logout</a>
+
+            <?php } else { ?>
+
+                <a href="backend/login.php">Login</a>
+                <a href="backend/register.php">Register</a>
+
+            <?php } ?>
+
         </div>
 
     </header>
