@@ -1,70 +1,129 @@
 <?php
 
-include "db.php";
+session_start();
+
+require_once 'db.php';
+require_once 'mailer.php';
 
 $message = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $name = $_POST["name"];
-    $email = $_POST["email"];
-    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-    $sql = "INSERT INTO users (name, email, password)
-            VALUES (?, ?, ?)";
+    if ($name == "" || $email == "" || $password == "") {
 
-    $stmt = mysqli_prepare($conn, $sql);
+        $message = "Please fill all fields.";
 
-    mysqli_stmt_bind_param($stmt, "sss", $name, $email, $password);
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
-    if (mysqli_stmt_execute($stmt)) {
-        $message = "Registration Successful!";
+        $message = "Invalid email address.";
+
+    } elseif (strlen($password) < 6) {
+
+        $message = "Password must be at least 6 characters.";
+
     } else {
-        $message = "Email already exists or registration failed!";
+
+        $check = $conn->prepare(
+            "SELECT id FROM users WHERE email = ?"
+        );
+
+        $check->bind_param("s", $email);
+        $check->execute();
+
+        $result = $check->get_result();
+
+        if ($result->num_rows > 0) {
+
+            $message = "This email is already registered.";
+
+        } else {
+
+            $hashedPassword = password_hash(
+                $password,
+                PASSWORD_DEFAULT
+            );
+
+            $stmt = $conn->prepare(
+                "INSERT INTO users (name, email, password)
+                 VALUES (?, ?, ?)"
+            );
+
+            $stmt->bind_param(
+                "sss",
+                $name,
+                $email,
+                $hashedPassword
+            );
+
+            if ($stmt->execute()) {
+
+                $subject = "Welcome to PowerCalc";
+
+                $body = "
+                    <h2>Welcome to PowerCalc!</h2>
+                    <p>Hello " . htmlspecialchars($name) . ",</p>
+                    <p>Your account has been created successfully.</p>
+                    <p>Thank you for registering with PowerCalc.</p>
+                ";
+
+                if (sendEmail($email, $subject, $body, $name)) {
+
+                    $message = "Registration Successful! Confirmation Email Sent.";
+
+                } else {
+
+                    $message = "Registration Successful, but Email could not be sent. Please contact the administrator.";
+
+                }
+
+            } else {
+
+                $message = "Registration Failed. Please try again.";
+
+            }
+
+            $stmt->close();
+        }
+
+        $check->close();
     }
-
-    mysqli_stmt_close($stmt);
 }
-
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voltora - Registration</title>
+    <title>PowerCalc Registration</title>
 </head>
 <body>
 
-<h1>⚡ VOLTORA</h1>
+    <h2>Create Your Account</h2>
 
-<h2>Create Your Account</h2>
+    <p>
+        <?php echo htmlspecialchars($message); ?>
+    </p>
 
-<p><?php echo $message; ?></p>
+    <form method="POST" action="register.php">
 
-<form method="POST">
+        <label>Full Name</label><br>
+        <input type="text" name="name" required>
+        <br><br>
 
-    <label>Full Name</label><br>
-    <input type="text" name="name" placeholder="Enter your name" required>
+        <label>Email Address</label><br>
+        <input type="email" name="email" required>
+        <br><br>
 
-    <br><br>
+        <label>Password</label><br>
+        <input type="password" name="password" required>
+        <br><br>
 
-    <label>Email Address</label><br>
-    <input type="email" name="email" placeholder="Enter your email" required>
+        <button type="submit">Register</button>
 
-    <br><br>
-
-    <label>Password</label><br>
-    <input type="password" name="password" placeholder="Enter password" required>
-
-    <br><br>
-
-    <button type="submit">Register</button>
-
-</form>
-
-<p>Already have an account? <a href="login.php">Login</a></p>
+    </form>
 
 </body>
 </html>

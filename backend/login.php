@@ -3,6 +3,7 @@
 session_start();
 
 include "db.php";
+include "log_activity.php";
 
 $message = "";
 
@@ -29,6 +30,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             $_SESSION["user_id"] = $user["id"];
             $_SESSION["user_name"] = $user["name"];
+
+            // Save login activity
+            logActivity(
+                $conn,
+                $user["id"],
+                "User Login",
+                $user["name"] . " logged in successfully"
+            );
 
             header("Location: dashboard.php");
             exit();

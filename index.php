@@ -30,6 +30,7 @@ $page_title = "Voltora - Smart Energy Management";
         </nav>
 
         <div class="header-buttons">
+            <a href="admin/login.php">Admin Login</a>
             <a href="backend/login.php">Login</a>
             <a href="backend/register.php">Register</a>
         </div>
@@ -113,7 +114,8 @@ $page_title = "Voltora - Smart Energy Management";
             <div class="feature-card">
                 <h3>✉ Email Notification</h3>
                 <p>
-                    View demo electricity bill notifications.
+                    Receive automatic email notifications
+                    for registration and electricity bills.
                 </p>
             </div>
 
