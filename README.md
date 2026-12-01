@@ -11,6 +11,7 @@ Features
 - Payment Management
 - PDF Bill Download & Print
 - Email Notifications using SMTP
+- Email OTP Verification: Sends a 6-digit verification code to the user's Gmail during registration to verify the email address.
 
 Technologies Used
 
