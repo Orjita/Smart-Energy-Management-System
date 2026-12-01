@@ -47,36 +47,61 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 PASSWORD_DEFAULT
             );
 
+            $otp = (string) random_int(100000, 999999);
+
+            $expires = date(
+                'Y-m-d H:i:s',
+                strtotime('+5 minutes')
+            );
+
             $stmt = $conn->prepare(
-                "INSERT INTO users (name, email, password)
-                 VALUES (?, ?, ?)"
+                "INSERT INTO users
+                (name, email, password, otp_code, otp_expires)
+                VALUES (?, ?, ?, ?, ?)"
             );
 
             $stmt->bind_param(
-                "sss",
+                "sssss",
                 $name,
                 $email,
-                $hashedPassword
+                $hashedPassword,
+                $otp,
+                $expires
             );
 
             if ($stmt->execute()) {
 
-                $subject = "Welcome to PowerCalc";
+                $subject = "Voltora Email Verification Code";
 
                 $body = "
-                    <h2>Welcome to PowerCalc!</h2>
+                    <h2>Welcome to Voltora!</h2>
+
                     <p>Hello " . htmlspecialchars($name) . ",</p>
-                    <p>Your account has been created successfully.</p>
-                    <p>Thank you for registering with PowerCalc.</p>
+
+                    <p>Your email verification code is:</p>
+
+                    <h1 style='color:#D97783;
+                    letter-spacing:8px;'>
+                    " . $otp . "
+                    </h1>
+
+                    <p>This code will expire in 5 minutes.</p>
+
+                    <p>Please do not share this code with anyone.</p>
+
+                    <p>Thank you,<br>Voltora Team</p>
                 ";
 
                 if (sendEmail($email, $subject, $body, $name)) {
 
-                    $message = "Registration Successful! Confirmation Email Sent.";
+                    $_SESSION['verify_email'] = $email;
+
+                    header("Location: verify_otp.php");
+                    exit();
 
                 } else {
 
-                    $message = "Registration Successful, but Email could not be sent. Please contact the administrator.";
+                    $message = "Registration saved, but OTP email could not be sent.";
 
                 }
 
@@ -92,38 +117,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $check->close();
     }
 }
+
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PowerCalc Registration</title>
+    <title>Voltora Registration</title>
 </head>
+
 <body>
 
-    <h2>Create Your Account</h2>
+<h2>Create Your Voltora Account</h2>
 
-    <p>
-        <?php echo htmlspecialchars($message); ?>
-    </p>
+<p><?php echo htmlspecialchars($message); ?></p>
 
-    <form method="POST" action="register.php">
+<form method="POST" action="register.php">
 
-        <label>Full Name</label><br>
-        <input type="text" name="name" required>
-        <br><br>
+    <label>Full Name</label><br>
+    <input type="text" name="name" required>
+    <br><br>
 
-        <label>Email Address</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+    <label>Email Address</label><br>
+    <input type="email" name="email" required>
+    <br><br>
 
-        <label>Password</label><br>
-        <input type="password" name="password" required>
-        <br><br>
+    <label>Password</label><br>
+    <input type="password" name="password" required>
+    <br><br>
 
-        <button type="submit">Register</button>
+    <button type="submit">Register</button>
 
-    </form>
+</form>
 
 </body>
 </html>

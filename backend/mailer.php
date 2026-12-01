@@ -11,13 +11,16 @@ use PHPMailer\PHPMailer\Exception;
 
 function sendEmail($to, $subject, $body, $name = "")
 {
+    global $smtpPassword;
+
     $mail = new PHPMailer(true);
 
     try {
-        $mail->isSMTP();
 
+        $mail->isSMTP();
         $mail->Host = 'smtp-relay.brevo.com';
         $mail->SMTPAuth = true;
+
         $mail->Username = 'c5ad85001@smtp-brevo.com';
         $mail->Password = $smtpPassword;
 
@@ -40,6 +43,7 @@ function sendEmail($to, $subject, $body, $name = "")
         return true;
 
     } catch (Exception $e) {
+
         error_log("Email Error: " . $mail->ErrorInfo);
         return false;
     }
